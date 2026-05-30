@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>손주보다 먼저 찾는 논산 딸기 🍓</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --red:#E63946;
+    --orange:#FF7B00;
+    --yellow:#FFD166;
+    --green:#52B788;
+    --pink:#FFB3C1;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Pretendard',sans-serif;
+    background:linear-gradient(135deg,#fff0f3,#fff8e7,#e9f7ef);
+    overflow-x:hidden;
+    color:#333;
+}
+
+/* 떠다니는 딸기 */
+
+.floating{
+    position:fixed;
+    font-size:40px;
+    animation:float 10s linear infinite;
+    z-index:999;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120px) rotate(360deg);
+    }
+}
+
+/* 헤더 */
+
+header{
+    background:linear-gradient(90deg,var(--red),#ff5d73,var(--orange));
+    color:white;
+    padding:20px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.logo-area{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    border:4px solid white;
+    object-fit:cover;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+}
+
+/* 히어로 */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    padding:50px 5%;
+}
+
+.hero-left{
+    flex:1;
+    min-width:300px;
+}
+
+.hero-left h1{
+    font-size:4rem;
+    line-height:1.2;
+    color:var(--red);
+    text-shadow:4px 4px 0 var(--yellow);
+}
+
+.hero-left p{
+    margin-top:20px;
+    font-size:1.3rem;
+    font-weight:600;
+}
+
+.hero-right{
+    flex:1;
+    text-align:center;
+}
+
+.hero-right img{
+    width:450px;
+    max-width:100%;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:18px 40px;
+    background:linear-gradient(90deg,#ff006e,#ffbe0b,#8338ec);
+    color:white;
+    border-radius:50px;
+    text-decoration:none;
+    font-size:1.1rem;
+    font-weight:800;
+}
+
+.speech{
+    margin-top:30px;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    display:inline-block;
+    font-size:1.2rem;
+    font-weight:700;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.section-title{
+    text-align:center;
+    margin:60px 0 30px;
+    font-size:2.3rem;
+    color:var(--red);
+}
+/* 특징 */
+
+.feature-grid{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    padding:20px;
+}
+
+.feature{
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.feature:nth-child(1){
+    background:#ffe5ec;
+}
+
+.feature:nth-child(2){
+    background:#fff3bf;
+}
+
+.feature:nth-child(3){
+    background:#caf0f8;
+}
+
+/* 통계 */
+
+.stats{
+    max-width:1200px;
+    margin:60px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.stat{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.stat h2{
+    color:#E63946;
+    font-size:3rem;
+}
+
+/* 상품 */
+
+.product-grid{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    padding:20px;
+}
+
+.product{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.product img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.product-content{
+    padding:20px;
+}
+
+.price{
+    color:var(--red);
+    font-size:1.5rem;
+    font-weight:800;
+}
+
+/* 농장 카드 */
+
+.farm-gallery{
+    max-width:1200px;
+    margin:60px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    padding:20px;
+}
+
+.farm-card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.farm-card:hover{
+    border:3px solid #E63946;
+    transform:translateY(-8px);
+}
+
+.farm-card h3{
+    color:#E63946;
+    margin-bottom:15px;
+}
+
+.reserve-btn{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#E63946;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* 시즌 캘린더 */
+
+.season-calendar{
+    max-width:1200px;
+    margin:60px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+.month-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.month-card.active{
+    background:#E63946;
+    color:white;
+    transform:scale(1.05);
+}
+
+/* 품종 탭 */
+
+.variety-section{
+    max-width:900px;
+    margin:60px auto;
+    padding:20px;
+}
+
+.tabs{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.tab-btn{
+    border:none;
+    background:#ddd;
+    padding:15px 30px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.tab-btn.active{
+    background:#E63946;
+    color:white;
+}
+
+.tab-content{
+    display:none;
+    background:white;
+    padding:30px;
+    margin-top:20px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.tab-content.active{
+    display:block;
+}
+
+/* 후기 */
+
+.review{
+    max-width:1000px;
+    margin:auto;
+    padding:30px;
+}
+
+.review-box{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+/* 푸터 */
+
+footer{
+    margin-top:80px;
+    background:linear-gradient(90deg,var(--red),var(--orange));
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+footer p{
+    margin:8px 0;
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.hero-left h1{
+    font-size:2.5rem;
+}
+
+.hero{
+    text-align:center;
+}
+
+.logo{
+    width:70px;
+    height:70px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<div class="floating" style="left:5%">🍓</div>
+<div class="floating" style="left:20%;animation-delay:2s">🍓</div>
+<div class="floating" style="left:40%;animation-delay:4s">🍓</div>
+<div class="floating" style="left:60%;animation-delay:1s">🍓</div>
+<div class="floating" style="left:80%;animation-delay:6s">🍓</div>
+
+<header>
+
+<div class="logo-area">
+
+<img src="logo.png" class="logo">
+
+<div>
+<h2>논산딸기마을</h2>
+<p>손주보다 먼저 찾는 논산 딸기</p>
+</div>
+
+</div>
+
+<nav>
+<a href="#features">특징</a>
+<a href="#products">상품</a>
+<a href="#reviews">후기</a>
+<a href="#contact">문의</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-left">
+
+<h1>
+🍓 손주보다<br>
+먼저 찾는<br>
+논산 딸기 🍓
+</h1>
+
+<p>
+자식은 명절에 오지만<br>
+논산 딸기는 매년 옵니다.
+</p>
+
+<div class="speech">
+👵 손주 왔니?<br>
+👴 아니, 딸기 왔다!
+</div>
+
+<br>
+
+<a href="#" class="btn">
+🍓 지금 주문하기 🍓
+</a>
+
+</div>
+
+<div class="hero-right">
+<img src="logo.png">
+</div>
+
+</section>
+
+<h2 class="section-title" id="features">
+🍓 논산 딸기의 특별함 🍓
+</h2>
+
+<div class="feature-grid">
+
+<div class="feature">
+<h3>🚚 산지직송</h3>
+<p>수확 후 바로 배송</p>
+</div>
+
+<div class="feature">
+<h3>🍓 최고 품질 설향</h3>
+<p>달콤함 폭발</p>
+</div>
+
+<div class="feature">
+<h3>🏆 전국 대표 생산지</h3>
+<p>대한민국 딸기의 자존심</p>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h2>999,999+</h2>
+<p>먹다가 웃은 사람</p>
+</div>
+
+<div class="stat">
+<h2>100%</h2>
+<p>손주 방문율 상승(?)</p>
+</div>
+
+<div class="stat">
+<h2>24시간</h2>
+<p>딸기 생각나는 시간</p>
+</div>
+
+</div>
+
+<h2 class="section-title" id="products">
+🛒 인기 상품
+</h2>
+
+<div class="product-grid">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6">
+<div class="product-content">
+<h3>설향 딸기 1kg</h3>
+<p class="price">19,900원</p>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6">
+<div class="product-content">
+<h3>프리미엄 킹스베리</h3>
+<p class="price">29,900원</p>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1587393855524-087f83d95acb">
+<div class="product-content">
+<h3>효도 선물 세트</h3>
+<p class="price">39,900원</p>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1518635017498-87f514b751ba">
+<div class="product-content">
+<h3>딸기잼 세트</h3>
+<p class="price">12,900원</p>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc">
+<div class="product-content">
+<h3>딸기 모찌</h3>
+<p class="price">15,900원</p>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af">
+<div class="product-content">
+<h3>딸기 주스 세트</h3>
+<p class="price">18,900원</p>
+</div>
+</div>
+
+</div>
+
+<h2 class="section-title">🍓 논산 딸기 농장 안내 🍓</h2>
+
+<section class="farm-gallery">
+
+<div class="farm-card">
+<h3>연산 딸기 농장</h3>
+<p><strong>주소</strong><br>충남 논산시 연산면</p>
+<p><strong>운영유형</strong><br>체험 + 직판</p>
+<p><strong>운영시간</strong><br>주말 09:00 ~ 17:00</p>
+<button class="reserve-btn">예약하기</button>
+</div>
+
+<div class="farm-card">
+<h3>부적 딸기 농장</h3>
+<p><strong>주소</strong><br>충남 논산시 부적면</p>
+<p><strong>운영유형</strong><br>직판 전용</p>
+<p><strong>운영시간</strong><br>평일 10:00 ~ 18:00</p>
+<button class="reserve-btn">예약하기</button>
+</div>
+
+<div class="farm-card">
+<h3>도심 체험장</h3>
+<p><strong>주소</strong><br>충남 논산시 시내</p>
+<p><strong>운영유형</strong><br>카페 + 체험</p>
+<p><strong>운영시간</strong><br>매일 11:00 ~ 20:00</p>
+<button class="reserve-btn">예약하기</button>
+</div>
+
+</section>
+
+<h2 class="section-title">📅 논산 딸기 시즌 캘린더</h2>
+
+<section class="season-calendar">
+
+<div class="month-card" data-month="11">
+<h3>11월</h3>
+<p>정식</p>
+</div>
+
+<div class="month-card" data-month="12">
+<h3>12월</h3>
+<p>초기 출하</p>
+</div>
+
+<div class="month-card" data-month="1">
+<h3>1월</h3>
+<p>초기 출하</p>
+</div>
+
+<div class="month-card" data-month="2">
+<h3>2월</h3>
+<p>최성수기 · 설향</p>
+</div>
+
+<div class="month-card" data-month="3">
+<h3>3월</h3>
+<p>최성수기 · 설향</p>
+</div>
+
+<div class="month-card" data-month="4">
+<h3>4월</h3>
+<p>마무리</p>
+</div>
+
+<div class="month-card" data-month="5">
+<h3>5월</h3>
+<p>마무리</p>
+</div>
+
+</section>
+
+<h2 class="section-title">🍓 논산 딸기 품종 소개</h2>
+
+<section class="variety-section">
+
+<div class="tabs">
+
+<button class="tab-btn active" data-tab="seolhyang">
+설향
+</button>
+
+<button class="tab-btn" data-tab="jukhyang">
+죽향
+</button>
+
+<button class="tab-btn" data-tab="geumsil">
+금실
+</button>
+
+</div>
+
+<div class="tab-content active" id="seolhyang">
+<h3>설향</h3>
+<p>
+달고 향기로우며 논산 딸기 생산량의 약 85%를 차지하는 대표 품종입니다.
+</p>
+</div>
+
+<div class="tab-content" id="jukhyang">
+<h3>죽향</h3>
+<p>
+진한 딸기향과 풍부한 과즙이 특징인 프리미엄 품종입니다.
+</p>
+</div>
+
+<div class="tab-content" id="geumsil">
+<h3>금실</h3>
+<p>
+과육이 단단하며 새콤달콤한 맛이 특징인 품종입니다.
+</p>
+</div>
+
+</section>
+<h2 class="section-title" id="reviews">
+🤣 고객 후기 🤣
+</h2>
+
+<div class="review">
+
+<div class="review-box">
+"손주보다 제가 더 많이 먹었습니다."
+</div>
+
+<div class="review-box">
+"남편 몰래 숨겨놨는데 남편이 먼저 찾음."
+</div>
+
+<div class="review-box">
+"자식 연락은 없어도 딸기는 배송 옵니다."
+</div>
+
+<div class="review-box">
+"임영웅 콘서트 표보다 구하기 쉬워서 좋음."
+</div>
+
+</div>
+
+<footer id="contact">
+
+<h2>🍓 논산딸기마을 주식회사 🍓</h2>
+
+<p>대표이사 : 김딸기</p>
+<p>사업자등록번호 : 123-45-67890</p>
+<p>대표번호 : 041-123-4567</p>
+<p>고객센터 : 1588-1234</p>
+<p>충청남도 논산시 딸기로 123</p>
+
+<br>
+
+<p>
+대한민국 딸기의 자존심 🍓
+</p>
+
+</footer>
+
+<script>
+
+/* 주문 버튼 */
+
+document.querySelector('.btn').onclick = function(e){
+
+e.preventDefault();
+
+alert(
+"🍓 주문 완료!\n\n달콤함이 배송 중입니다! 🚚"
+);
+
+}
+
+/* 예약 버튼 */
+
+document.querySelectorAll('.reserve-btn').forEach(btn=>{
+
+btn.addEventListener('click',()=>{
+
+alert(
+"🍓 예약 신청 완료!\n\n농장에서 기다리고 있겠습니다 😊"
+);
+
+});
+
+});
+
+/* 시즌 캘린더 현재 월 자동 강조 */
+
+const currentMonth = new Date().getMonth() + 1;
+
+document.querySelectorAll(".month-card").forEach(card=>{
+
+if(Number(card.dataset.month) === currentMonth){
+
+card.classList.add("active");
+
+}
+
+});
+
+/* 품종 탭 */
+
+const tabs = document.querySelectorAll(".tab-btn");
+const contents = document.querySelectorAll(".tab-content");
+
+tabs.forEach(tab=>{
+
+tab.addEventListener("click",()=>{
+
+tabs.forEach(t=>t.classList.remove("active"));
+contents.forEach(c=>c.classList.remove("active"));
+
+tab.classList.add("active");
+
+document
+.getElementById(tab.dataset.tab)
+.classList.add("active");
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
